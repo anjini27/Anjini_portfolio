@@ -106,43 +106,25 @@ const cardObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.card, .skill-card').forEach(el => cardObserver.observe(el));
 
 // ============================================
-// CONTACT FORM — AJAX submit via FormSubmit
+// CONTACT FORM — opens the visitor's mail app with a pre-filled draft
 // ============================================
+const CONTACT_EMAIL = '23cs02001@iitbbs.ac.in';
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
-contactForm.addEventListener('submit', async (e) => {
+contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const submitBtn = contactForm.querySelector('.form-submit');
-    const btnText = submitBtn.querySelector('.btn-text');
-    const originalText = btnText.textContent;
+    const name = contactForm.elements['name'].value.trim();
+    const email = contactForm.elements['email'].value.trim();
+    const message = contactForm.elements['message'].value.trim();
 
-    submitBtn.disabled = true;
-    btnText.textContent = 'Sending...';
-    formStatus.textContent = '';
-    formStatus.className = 'form-status';
+    const subject = `Portfolio message from ${name}`;
+    const body = `${message}\n\n— ${name}\n${email}`;
 
-    try {
-        const formData = new FormData(contactForm);
-        const response = await fetch(contactForm.action, {
-            method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-        });
+    window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-        if (response.ok) {
-            formStatus.textContent = "Message sent — I'll get back to you soon.";
-            formStatus.classList.add('success');
-            contactForm.reset();
-        } else {
-            throw new Error('Request failed');
-        }
-    } catch (err) {
-        formStatus.textContent = "Something went wrong. Please email me directly instead.";
-        formStatus.classList.add('error');
-    } finally {
-        submitBtn.disabled = false;
-        btnText.textContent = originalText;
-    }
+    formStatus.textContent = 'Opening your email app… if nothing opens, use the "Open in Gmail" button above.';
+    formStatus.className = 'form-status success';
 });
