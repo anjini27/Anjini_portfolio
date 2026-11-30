@@ -384,6 +384,32 @@
             </a>
         </article>
 
+
+        <article class="card card-visual">
+            <div class="card-top">
+                <i class="fa-solid fa-link card-icon"></i>
+                <div class="card-tags">
+                    <span>Flask</span><span>PostgreSQL</span><span>JavaScript</span>
+                </div>
+            </div>
+            <h3>URL Shortener</h3>
+            <p>A full-stack URL shortener with Base62 encoding, REST APIs, an LRU cache for fast redirects, and per-link click analytics, backed by PostgreSQL.</p>
+
+            <div class="mini-viz" aria-hidden="true">
+                <svg viewBox="0 0 260 110" class="viz-url">
+                    <rect x="8" y="14" width="244" height="26" rx="6" class="viz-url-long"></rect>
+                    <text x="18" y="31" class="viz-url-text">https://example.com/a/very/long/path?id=1234</text>
+                    <path d="M130 44 L130 62" class="viz-url-arrow"></path>
+                    <path d="M124 57 L130 64 L136 57" class="viz-url-arrow"></path>
+                    <rect x="70" y="70" width="120" height="28" rx="14" class="viz-url-short"></rect>
+                    <text x="130" y="88" text-anchor="middle" class="viz-url-short-text">short.ly/B</text>
+                </svg>
+            </div>
+
+            <a href="https://github.com/anjini27/Url_Shortner" target="_blank" rel="noopener">
+                View source <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </article>
     </div>
 
     <h3 class="project-group-title"><i class="fa-solid fa-graduation-cap"></i> Course Projects</h3>
@@ -481,6 +507,19 @@
 
     <div class="contact-layout">
         <div class="contact-box">
+            <div class="contact-actions">
+                <a class="contact-btn contact-btn-primary" id="mailBtn"
+                   href="mailto:23cs02001@iitbbs.ac.in?subject=Hello%20Anjini&body=Hi%20Anjini%2C%0A%0A">
+                    <i class="fas fa-envelope"></i> Email me
+                </a>
+                <a class="contact-btn" id="gmailBtn" target="_blank" rel="noopener"
+                   href="https://mail.google.com/mail/?view=cm&fs=1&to=23cs02001@iitbbs.ac.in&su=Hello%20Anjini">
+                    <i class="fa-solid fa-envelope-open-text"></i> Open in Gmail
+                </a>
+                <a class="contact-btn" href="https://linkedin.com/in/bhukya-anjini-509a54332" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin"></i> Message on LinkedIn
+                </a>
+            </div>
             <p><i class="fas fa-envelope"></i>
                 <a href="mailto:23cs02001@iitbbs.ac.in">23cs02001@iitbbs.ac.in</a>
             </p>
@@ -497,10 +536,7 @@
             </p>
         </div>
 
-        <form class="contact-form" id="contactForm" action="https://formsubmit.co/23cs02001@iitbbs.ac.in" method="POST">
-            <input type="hidden" name="_subject" value="New message from your portfolio site">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
+        <form class="contact-form" id="contactForm" action="mailto:23cs02001@iitbbs.ac.in" method="GET">
 
             <label>
                 <span>Name</span>
