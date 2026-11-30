@@ -1188,3 +1188,27 @@ section h2 {
     .skills-grid { grid-template-columns: 1fr; }
     .navbar, .navbar.scrolled { padding: 14px 20px; }
 }
+
+/* URL Shortener card visual */
+.viz-url-long { fill: var(--surface); stroke: var(--border-hover); stroke-width: 1.5; }
+.viz-url-text { font-size: 9px; fill: var(--text-faint); font-family: monospace; }
+.viz-url-arrow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    animation: viz-url-pulse 2s ease-in-out infinite; }
+.viz-url-short { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.viz-url-short-text { font-size: 12px; font-weight: 600; fill: var(--accent); font-family: monospace; }
+@keyframes viz-url-pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* Contact action buttons */
+.contact-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+.contact-box .contact-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hover); background: var(--surface);
+    color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s, color 0.2s;
+}
+.contact-box .contact-btn i { margin: 0; width: auto; color: var(--accent); }
+.contact-box .contact-btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.contact-box .contact-btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.contact-box .contact-btn-primary i { color: #fff; }
+.contact-box .contact-btn-primary:hover { background: var(--accent-dark); color: #fff; }
